@@ -8,8 +8,8 @@ test.describe('Product catalogue', () => {
   });
 
   test('[TC-019] shows all six products with the right names and prices @smoke @regression', async ({ inventoryPage }) => {
-    expect(await inventoryPage.productNames()).toEqual(catalog.map((p) => p.name));
-    expect(await inventoryPage.productPrices()).toEqual(catalog.map((p) => p.price));
+    await expect.poll(() => inventoryPage.productNames()).toEqual(catalog.map((p) => p.name));
+    await expect.poll(() => inventoryPage.productPrices()).toEqual(catalog.map((p) => p.price));
   });
 
   test('each product has its own image @regression', async ({ inventoryPage }) => {
@@ -24,12 +24,12 @@ test.describe('Product catalogue', () => {
 
   test('sort by name A to Z @regression', async ({ inventoryPage }) => {
     await inventoryPage.sortBy('az');
-    expect(await inventoryPage.productNames()).toEqual(catalog.map((p) => p.name).sort());
+    await expect.poll(() => inventoryPage.productNames()).toEqual(catalog.map((p) => p.name).sort());
   });
 
   test('[TC-025] sort by name Z to A @regression', async ({ inventoryPage }) => {
     await inventoryPage.sortBy('za');
-    expect(await inventoryPage.productNames()).toEqual(catalog.map((p) => p.name).sort().reverse());
+    await expect.poll(() => inventoryPage.productNames()).toEqual(catalog.map((p) => p.name).sort().reverse());
   });
 
   test('[TC-026] sort by price low to high @smoke @regression', async ({ inventoryPage }) => {

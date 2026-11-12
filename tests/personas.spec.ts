@@ -18,7 +18,7 @@ test.describe('problem_user', () => {
   test('[TC-028] sort by name Z to A reorders the list [BUG-005] @known-bug', async ({ inventoryPage }) => {
     test.fail(true, 'BUG-005: sorting has no effect');
     await inventoryPage.sortBy('za');
-    expect(await inventoryPage.productNames()).toEqual(catalog.map((p) => p.name).sort().reverse());
+    await expect.poll(() => inventoryPage.productNames()).toEqual(catalog.map((p) => p.name).sort().reverse());
   });
 
   test('[TC-035] Fleece Jacket can be added to the cart [BUG-006] @known-bug', async ({ inventoryPage }) => {
@@ -92,6 +92,6 @@ test.describe('visual_user', () => {
   test('[TC-023] prices match the standard catalogue [BUG-011] @known-bug', async ({ loginPage, inventoryPage }) => {
     test.fail(true, 'BUG-011: prices differ from standard_user');
     await loginPage.open(users.visual);
-    expect(await inventoryPage.productPrices()).toEqual(catalog.map((p) => p.price));
+    await expect.poll(() => inventoryPage.productPrices()).toEqual(catalog.map((p) => p.price));
   });
 });

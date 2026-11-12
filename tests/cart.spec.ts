@@ -48,14 +48,14 @@ test.describe('Shopping cart', () => {
     await inventoryPage.header.openCart();
     await cartPage.expectOnPage();
     await expect(cartPage.heading).toHaveText('Your Cart');
-    expect(await cartPage.itemNames()).toEqual([BIKE, ONESIE]);
+    await expect.poll(() => cartPage.itemNames()).toEqual([BIKE, ONESIE]);
   });
 
   test('removing from the cart page updates the list and badge @regression', async ({ inventoryPage, cartPage }) => {
     await inventoryPage.addToCart(BACKPACK, BIKE);
     await inventoryPage.header.openCart();
     await cartPage.remove(BACKPACK);
-    expect(await cartPage.itemNames()).toEqual([BIKE]);
+    await expect.poll(() => cartPage.itemNames()).toEqual([BIKE]);
     await cartPage.header.expectCartCount(1);
   });
 
@@ -96,6 +96,6 @@ test.describe('Seeded cart (fixture)', () => {
     await inventoryPage.header.expectCartCount(2);
     await expect(inventoryPage.removeButton(BACKPACK)).toBeVisible();
     await inventoryPage.header.openCart();
-    expect(await cartPage.itemNames()).toEqual([BACKPACK, ONESIE]);
+    await expect.poll(() => cartPage.itemNames()).toEqual([BACKPACK, ONESIE]);
   });
 });

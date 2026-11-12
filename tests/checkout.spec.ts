@@ -32,7 +32,7 @@ test.describe('Checkout', () => {
     // Expected values are worked out here, not read from the page.
     const subtotal = round2(names.reduce((sum, n) => sum + byName(n).price, 0));
     const tax = round2(subtotal * TAX_RATE);
-    expect(await checkoutOverviewPage.itemNames()).toEqual(names);
+    await expect.poll(() => checkoutOverviewPage.itemNames()).toEqual(names);
     expect(await checkoutOverviewPage.subtotal()).toBe(subtotal);
     expect(await checkoutOverviewPage.tax()).toBe(tax);
     expect(await checkoutOverviewPage.total()).toBe(round2(subtotal + tax));
